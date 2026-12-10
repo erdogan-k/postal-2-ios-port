@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use p2game::config::BootConfig;
+use p2game::envflags;
 use p2game::level::World;
 use upkg::Package;
 
