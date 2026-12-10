@@ -1,0 +1,18 @@
+ghidra_proj/
+logs/
+target/
+*.png
+out/
+target-*/ 
+play/ 
+out_*.txt 
+out_*.patch 
+out_*.diff 
+out_*.png 
+
+# Iconos del touch: el port los necesita en la APK / IPA
+!android/app/src/main/assets/touch/
+!android/app/src/main/assets/touch/*.png
+!ios/assets/
+!ios/assets/touch/
+!ios/assets/touch/*.png
