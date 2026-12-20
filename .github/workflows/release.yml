@@ -49,7 +49,7 @@ jobs:
         run: |
           # llvm-windres (from the preinstalled LLVM) embeds the app icon; without it the exe has none.
           $env:PATH = "C:\Program Files\LLVM\bin;$env:PATH"
-          cargo build --locked --profile $env:PROFILE -p p2game --bin p2game --target x86_64-pc-windows-msvc
+          cargo build --profile $env:PROFILE -p p2game --bin p2game --target x86_64-pc-windows-msvc
       - name: Package
         shell: pwsh
         run: |
@@ -79,9 +79,9 @@ jobs:
         with:
           key: linux-${{ env.PROFILE }}
       - name: Build
-        run: cargo build --locked --profile "$PROFILE" -p p2game --bin p2game
+        run: cargo build --profile "$PROFILE" -p p2game --bin p2game
       - name: Unit test (case-insensitive file lookup)
-        run: cargo test --locked -p upkg --lib ci::tests
+        run: cargo test -p upkg --lib ci::tests
       - name: Package
         run: |
           name=Postal2Rust-linux-x86_64
@@ -98,7 +98,7 @@ jobs:
           if-no-files-found: error
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
     steps:
@@ -110,11 +110,11 @@ jobs:
         with:
           key: macos-${{ env.PROFILE }}
       - name: Build (Apple Silicon)
-        run: cargo build --locked --profile "$PROFILE" -p p2game --bin p2game --target aarch64-apple-darwin
+        run: cargo build --profile "$PROFILE" -p p2game --bin p2game --target aarch64-apple-darwin
       - name: Build (Intel)
-        run: cargo build --locked --profile "$PROFILE" -p p2game --bin p2game --target x86_64-apple-darwin
+        run: cargo build --profile "$PROFILE" -p p2game --bin p2game --target x86_64-apple-darwin
       - name: Unit test (case-insensitive file lookup)
-        run: cargo test --locked -p upkg --lib ci::tests
+        run: cargo test -p upkg --lib ci::tests
       - name: Package (universal binary)
         run: |
           name=Postal2Rust-macos-universal
